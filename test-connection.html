@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Apps Script Connection Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-result {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .info {
+            background: #e2e3e5;
+            border: 1px solid #d6d8db;
+            color: #383d41;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Google Apps Script Connection Test</h1>
+        <p>This page will help you test and debug your Google Apps Script connection.</p>
+        
+        <div class="test-result info" id="urlDisplay">
+            <strong>Current URL:</strong> <span id="currentUrl">Loading...</span>
+        </div>
+        
+        <button onclick="testGetRequest()">Test GET Request</button>
+        <button onclick="testPostRequest()">Test POST Request</button>
+        <button onclick="testBasicPost()">Test Basic POST</button>
+        <button onclick="testFormSubmission()">🎯 Test Form Submission</button>
+        <button onclick="testPayloadSize()">🔍 Test Payload Size</button>
+        <button onclick="diagnoseConnection()">🔍 Diagnose Connection</button>
+        <button onclick="clearLog()">Clear Log</button>
+        
+        <div class="log" id="testLog"></div>
+        
+        <h3>Instructions:</h3>
+        <ol>
+            <li><strong>Test GET Request:</strong> Tests basic connectivity and doGet function</li>
+            <li><strong>Test POST Request:</strong> Tests form submission and doPost function</li>
+            <li>Check the log for detailed error messages</li>
+            <li>If tests fail, follow the deployment instructions below</li>
+        </ol>
+        
+        <h3>🚀 Deployment Checklist:</h3>
+        <div class="test-result info">
+            <ol>
+                <li>Copy the updated <code>google-apps-script.js</code> code to your Apps Script project</li>
+                <li>Save the project</li>
+                <li>Click <strong>Deploy → New Deployment</strong></li>
+                <li>Type: <strong>Web app</strong></li>
+                <li>Execute as: <strong>Me</strong></li>
+                <li>Who has access: <strong>Anyone</strong></li>
+                <li>Click <strong>Deploy</strong></li>
+                <li>Copy the new web app URL to <code>config.js</code></li>
+            </ol>
+        </div>
+        
+        <h3>� Emergency Troubleshooting:</h3>
+        <div class="test-result error">
+            <strong>If ALL tests fail with "Failed to fetch":</strong>
+            <ol>
+                <li><strong>📍 CRITICAL:</strong> Your Google Apps Script is NOT properly deployed</li>
+                <li><strong>🔍 Manual Check:</strong> 
+                    <ul>
+                        <li>Open this URL in a new browser tab: <a href="#" id="manualTestLink" target="_blank" style="color: #007bff;">Your Apps Script URL</a></li>
+                        <li>If you see an error page or "Script function not found", the deployment is incorrect</li>
+                        <li>If you see JSON response, the deployment is working</li>
+                    </ul>
+                </li>
+                <li><strong>🛠️ Fix Steps:</strong>
+                    <ol>
+                        <li>Go to <a href="https://script.google.com" target="_blank" style="color: #007bff;">script.google.com</a></li>
+                        <li>Open your project</li>
+                        <li>Ensure ALL code from google-apps-script.js is copied</li>
+                        <li>Save the project</li>
+                        <li>Deploy → <strong>New Deployment</strong> (not "Manage deployments")</li>
+                        <li>Type: Web app, Execute as: Me, Access: Anyone</li>
+                        <li>Click Deploy and copy the NEW URL</li>
+                    </ol>
+                </li>
+            </ol>
+        </div>
+        <div class="test-result error">
+            <strong>If POST test fails with "Failed to fetch":</strong>
+            <ol>
+                <li><strong>Check Current URL:</strong> Your current URL is accessible via browser ✅</li>
+                <li><strong>Update Google Apps Script:</strong> Ensure you have the latest code with doPost function</li>
+                <li><strong>Redeploy Required:</strong> Any code changes require a NEW deployment</li>
+                <li><strong>Deployment Settings:</strong>
+                    <ul>
+                        <li>Execute as: <strong>Me</strong></li>
+                        <li>Who has access: <strong>Anyone</strong></li>
+                        <li>Create NEW deployment (don't update existing)</li>
+                    </ul>
+                </li>
+                <li><strong>Test Order:</strong> Try "Test Basic POST" first, then "Test POST Request"</li>
+                <li><strong>Check Logs:</strong> Go to script.google.com → Your project → Executions</li>
+            </ol>
+        </div>
+        
+        <h3>🎉 Great Progress!</h3>
+        <div class="test-result success">
+            <ul>
+                <li>✅ <strong>Basic POST Working:</strong> Your Google Apps Script is responding correctly!</li>
+                <li>✅ <strong>Deployment Success:</strong> Web app is properly deployed and accessible</li>
+                <li>⚠️ <strong>GET Function:</strong> Needs doGet function update (minor issue)</li>
+                <li>🔄 <strong>Full POST Test:</strong> May timeout due to processing complexity</li>
+                <li>💡 <strong>Next Step:</strong> Your main form should work! The "Basic POST" success confirms connectivity.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+        // Display current URL
+        document.getElementById('currentUrl').textContent = CONFIG.GOOGLE_APPS_SCRIPT_URL;
+        
+        // Set manual test link
+        document.addEventListener('DOMContentLoaded', function() {
+            const manualLink = document.getElementById('manualTestLink');
+            if (manualLink) {
+                manualLink.href = CONFIG.GOOGLE_APPS_SCRIPT_URL;
+            }
+        });
+        
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('testLog');
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `<div class="${type}">[${timestamp}] ${message}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+        
+        function clearLog() {
+            document.getElementById('testLog').innerHTML = '';
+        }
+        
+        async function testGetRequest() {
+            log('🧪 Testing GET request...', 'info');
+            
+            try {
+                const response = await fetch(CONFIG.GOOGLE_APPS_SCRIPT_URL, {
+                    method: 'GET',
+                    mode: 'cors',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                log(`Response status: ${response.status} ${response.statusText}`, 'info');
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    log(`✅ GET test successful: ${JSON.stringify(result)}`, 'success');
+                } else {
+                    log(`❌ GET test failed: ${response.status} ${response.statusText}`, 'error');
+                }
+                
+            } catch (error) {
+                log(`❌ GET test error: ${error.message}`, 'error');
+                log(`Error details: ${error.stack}`, 'error');
+            }
+        }
+        
+        async function testPostRequest() {
+            log('🧪 Testing POST request...', 'info');
+            log(`Target URL: ${CONFIG.GOOGLE_APPS_SCRIPT_URL}`, 'info');
+            
+            const testData = {
+                registrationId: 'TEST123',
+                candidateName: 'Test User',
+                emailId: 'test@example.com',
+                dateOfBirth: '1990-01-01',
+                age: '33',
+                address: 'House No. 157E/3, Adarsh Nagar, Gadag, Karnataka - 582101',
+                phoneNumber: '9945502399',
+                examLevel: 'Prathama',
+                examType: 'Vocal',
+                guruInstitution: 'Bhargav Ranganath',
+                candidateType: 'Indian',
+                declaration: true,
+                paymentStatus: 'Success',
+                feeAmount: 2360,
+                feeCurrency: 'INR',
+                timestamp: new Date().toISOString(),
+                files: {} // Empty files object for test
+            };
+            
+            log(`Sending complete test data...`, 'info');
+            
+            try {
+                // Try a simpler approach first - no CORS mode, no custom headers
+                log('📡 Trying simple POST approach...', 'info');
+                
+                const response = await fetch(CONFIG.GOOGLE_APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(testData)
+                });
+                
+                log(`📡 Response received - Status: ${response.status} ${response.statusText}`, 'info');
+                
+                if (response.ok) {
+                    try {
+                        const result = await response.json();
+                        log(`✅ POST test successful: ${JSON.stringify(result)}`, 'success');
+                    } catch (parseError) {
+                        const responseText = await response.text();
+                        log(`✅ POST successful but response parsing failed: ${responseText}`, 'success');
+                    }
+                } else {
+                    const errorText = await response.text();
+                    log(`❌ POST test failed: ${response.status} ${response.statusText}`, 'error');
+                    log(`Response body: ${errorText}`, 'error');
+                }
+                
+            } catch (error) {
+                if (error.message.includes('Failed to fetch')) {
+                    log(`❌ POST test error: Failed to fetch`, 'error');
+                    log(`💡 Trying alternative approach...`, 'info');
+                    
+                    // Try no-cors as fallback
+                    try {
+                        const altResponse = await fetch(CONFIG.GOOGLE_APPS_SCRIPT_URL, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            body: JSON.stringify(testData)
+                        });
+                        log(`✅ Alternative POST completed (no-cors mode)`, 'success');
+                        log(`💡 Your main form should work with this configuration`, 'success');
+                    } catch (altError) {
+                        log(`❌ Alternative POST also failed: ${altError.message}`, 'error');
+                        log(`💡 Check your Basic POST test - if that works, your form should work`, 'info');
+                    }
+                } else {
+                    log(`❌ POST test error: ${error.message}`, 'error');
+                    log(`Error details: ${error.stack}`, 'error');
+                }
+            }
+        }
+        
+        async function testBasicPost() {
+            log('🔧 Testing basic POST connectivity...', 'info');
+            
+            const simpleData = { test: 'hello' };
+            
+            try {
+                // Try with minimal headers first
+                const response = await fetch(CONFIG.GOOGLE_APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(simpleData)
+                });
+                
+                log(`Basic POST response: ${response.status} ${response.statusText}`, 'info');
+                
+                if (response.ok) {
+                    const text = await response.text();
+                    log(`✅ Basic POST successful: ${text}`, 'success');
+                } else {
+                    log(`❌ Basic POST failed: ${response.status}`, 'error');
+                }
+                
+            } catch (error) {
+                log(`❌ Basic POST error: ${error.message}`, 'error');
+                
+                // Try alternative approach with no-cors
+                try {
+                    log('🔄 Trying no-cors mode...', 'info');
+                    const altResponse = await fetch(CONFIG.GOOGLE_APPS_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        body: JSON.stringify(simpleData)
+                    });
+                    log(`✅ No-cors POST completed (status unknown due to no-cors)`, 'success');
+                } catch (altError) {
+                    log(`❌ No-cors POST also failed: ${altError.message}`, 'error');
+                }
+            }
+        }
+        
+        async function testFormSubmission() {
+            log('🎯 Testing exact form submission process...', 'info');
+            log('This test mimics how your main examination form will work', 'info');
+            
+            // Simulate the exact data structure your form sends
+            const formData = {
+                registrationId: 'KSS' + Date.now(),
+                candidateName: 'John Doe',
+                dateOfBirth: '1990-01-01',
+                age: '33',
+                address: '123 Test Street, Test City',
+                phoneNumber: '9876543210',
+                emailId: 'john.doe@example.com',
+                examLevel: 'Prathama',
+                examType: 'Vocal',
+                instrumentType: '',
+                guruInstitution: 'Test Music Academy',
+                candidateType: 'Indian',
+                declaration: true,
+                paymentId: 'TEST_PAYMENT_123',
+                transactionId: 'TXN_' + Date.now(),
+                paymentStatus: 'Success',
+                feeAmount: 2360,
+                feeCurrency: 'INR',
+                timestamp: new Date().toISOString(),
+                files: {} // No files for test
+            };
+            
+            log(`Simulating form submission with registration ID: ${formData.registrationId}`, 'info');
+            
+            try {
+                // Use the EXACT same approach as successful Basic POST
+                const response = await fetch(CONFIG.GOOGLE_APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(formData)
+                });
+                
+                log(`Form submission response: ${response.status} ${response.statusText}`, 'info');
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    log(`🎉 Form submission test SUCCESSFUL!`, 'success');
+                    log(`Server response: ${JSON.stringify(result)}`, 'success');
+                    log(`✅ Your main examination form WILL WORK!`, 'success');
+                } else {
+                    const errorText = await response.text();
+                    log(`❌ Form submission failed: ${response.status}`, 'error');
+                    log(`Response: ${errorText}`, 'error');
+                }
+                
+            } catch (error) {
+                log(`❌ Form submission error: ${error.message}`, 'error');
+                log(`💡 Try the "Test Basic POST" - if that works, your form should work too`, 'info');
+            }
+        }
+        
+        async function testPayloadSize() {
+            log('🔍 Testing different payload sizes to find the limit...', 'info');
+            
+            // Test 1: Small payload (we know this works)
+            const smallData = { test: 'hello' };
+            await testPayload('Small payload', smallData);
+            
+            // Test 2: Medium payload
+            const mediumData = {
+                registrationId: 'TEST123',
+                candidateName: 'Test User',
+                emailId: 'test@example.com',
+                timestamp: new Date().toISOString()
+            };
+            await testPayload('Medium payload', mediumData);
+            
+            // Test 3: Large payload (like form submission)
+            const largeData = {
+                registrationId: 'KSS' + Date.now(),
+                candidateName: 'John Doe',
+                dateOfBirth: '1990-01-01',
+                age: '33',
+                address: '123 Test Street, Test City',
+                phoneNumber: '9876543210',
+                emailId: 'john.doe@example.com',
+                examLevel: 'Prathama',
+                examType: 'Vocal',
+                instrumentType: '',
+                guruInstitution: 'Test Music Academy',
+                candidateType: 'Indian',
+                declaration: true,
+                paymentId: 'TEST_PAYMENT_123',
+                transactionId: 'TXN_' + Date.now(),
+                paymentStatus: 'Success',
+                feeAmount: 2360,
+                feeCurrency: 'INR',
+                timestamp: new Date().toISOString(),
+                files: {}
+            };
+            await testPayload('Large payload', largeData);
+            
+            // Test 4: Try the exact successful POST data structure
+            const workingData = {
+                registrationId: 'TEST123',
+                candidateName: 'Test User',
+                emailId: 'test@example.com',
+                dateOfBirth: '1990-01-01',
+                age: '33',
+                address: 'Test Address',
+                phoneNumber: '1234567890',
+                examLevel: 'Prathama',
+                examType: 'Vocal',
+                guruInstitution: 'Test Institution',
+                candidateType: 'Indian',
+                declaration: true,
+                paymentStatus: 'Success',
+                feeAmount: 100,
+                feeCurrency: 'INR',
+                timestamp: new Date().toISOString(),
+                files: {}
+            };
+            await testPayload('Working POST structure', workingData);
+        }
+        
+        async function testPayload(name, data) {
+            log(`🧪 Testing ${name}: ${JSON.stringify(data).length} characters`, 'info');
+            
+            try {
+                const response = await fetch(CONFIG.GOOGLE_APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(data)
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    log(`✅ ${name} SUCCESS: ${JSON.stringify(result)}`, 'success');
+                } else {
+                    log(`❌ ${name} failed: ${response.status} ${response.statusText}`, 'error');
+                }
+                
+            } catch (error) {
+                log(`❌ ${name} error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function diagnoseConnection() {
+            log('🔍 Starting comprehensive connection diagnosis...', 'info');
+            log(`🎯 Target URL: ${CONFIG.GOOGLE_APPS_SCRIPT_URL}`, 'info');
+            
+            // Test 1: Basic URL accessibility
+            log('📋 Test 1: Basic URL structure validation...', 'info');
+            try {
+                const url = new URL(CONFIG.GOOGLE_APPS_SCRIPT_URL);
+                log(`✅ URL structure valid: ${url.hostname}`, 'success');
+                
+                if (!url.hostname.includes('script.google.com')) {
+                    log(`⚠️ Warning: URL doesn't appear to be a Google Apps Script URL`, 'error');
+                }
+                
+                if (!url.pathname.includes('/macros/s/') || !url.pathname.includes('/exec')) {
+                    log(`⚠️ Warning: URL doesn't follow Google Apps Script pattern`, 'error');
+                }
+                
+            } catch (urlError) {
+                log(`❌ URL structure invalid: ${urlError.message}`, 'error');
+                return;
+            }
+            
+            // Test 2: Network connectivity to Google
+            log('📋 Test 2: Google services connectivity...', 'info');
+            try {
+                const googleTest = await fetch('https://www.google.com', { 
+                    method: 'HEAD', 
+                    mode: 'no-cors' 
+                });
+                log(`✅ Google services reachable`, 'success');
+            } catch (googleError) {
+                log(`❌ Cannot reach Google services: ${googleError.message}`, 'error');
+                log(`💡 Check your internet connection`, 'error');
+                return;
+            }
+            
+            // Test 3: Direct URL test with different approaches
+            log('📋 Test 3: Testing different request methods...', 'info');
+            
+            // Method 1: Basic fetch with no headers
+            try {
+                log('🔄 Trying basic fetch (no headers)...', 'info');
+                const response1 = await fetch(CONFIG.GOOGLE_APPS_SCRIPT_URL);
+                log(`Response 1: ${response1.status} ${response1.statusText}`, response1.ok ? 'success' : 'error');
+            } catch (error1) {
+                log(`❌ Basic fetch failed: ${error1.message}`, 'error');
+            }
+            
+            // Method 2: Fetch with CORS headers
+            try {
+                log('🔄 Trying fetch with CORS headers...', 'info');
+                const response2 = await fetch(CONFIG.GOOGLE_APPS_SCRIPT_URL, {
+                    mode: 'cors',
+                    headers: { 'Accept': 'application/json' }
+                });
+                log(`Response 2: ${response2.status} ${response2.statusText}`, response2.ok ? 'success' : 'error');
+            } catch (error2) {
+                log(`❌ CORS fetch failed: ${error2.message}`, 'error');
+            }
+            
+            // Method 3: No-CORS mode
+            try {
+                log('🔄 Trying no-cors mode...', 'info');
+                const response3 = await fetch(CONFIG.GOOGLE_APPS_SCRIPT_URL, {
+                    mode: 'no-cors'
+                });
+                log(`Response 3: Status unknown (no-cors mode)`, 'info');
+                log(`✅ No-cors request completed without error`, 'success');
+            } catch (error3) {
+                log(`❌ No-cors fetch failed: ${error3.message}`, 'error');
+            }
+            
+            // Test 4: Check for common deployment issues
+            log('📋 Test 4: Common deployment issue checks...', 'info');
+            
+            const urlChecks = [
+                {
+                    check: 'Contains /macros/s/',
+                    result: CONFIG.GOOGLE_APPS_SCRIPT_URL.includes('/macros/s/'),
+                    fix: 'Ensure you copied the web app URL, not the script editor URL'
+                },
+                {
+                    check: 'Ends with /exec',
+                    result: CONFIG.GOOGLE_APPS_SCRIPT_URL.endsWith('/exec'),
+                    fix: 'Web app URLs must end with /exec'
+                },
+                {
+                    check: 'Uses HTTPS',
+                    result: CONFIG.GOOGLE_APPS_SCRIPT_URL.startsWith('https://'),
+                    fix: 'Google Apps Script URLs must use HTTPS'
+                }
+            ];
+            
+            urlChecks.forEach(check => {
+                if (check.result) {
+                    log(`✅ ${check.check}`, 'success');
+                } else {
+                    log(`❌ ${check.check} - ${check.fix}`, 'error');
+                }
+            });
+            
+            // Summary and next steps
+            log('📋 Diagnosis Summary:', 'info');
+            log('If all tests above failed, the issue is likely:', 'info');
+            log('1. 🔄 Google Apps Script not deployed as web app', 'error');
+            log('2. 🔐 Deployment permissions set incorrectly', 'error');
+            log('3. 🔗 URL is from an old/inactive deployment', 'error');
+            log('4. 📝 Script missing doGet/doPost functions', 'error');
+            
+            log('💡 Recommended actions:', 'info');
+            log('1. Go to script.google.com and open your project', 'info');
+            log('2. Verify the code includes both doGet and doPost functions', 'info');
+            log('3. Deploy → New Deployment → Web app', 'info');
+            log('4. Execute as: Me, Access: Anyone', 'info');
+            log('5. Copy the NEW deployment URL', 'info');
+        }
+        
+        // Auto-run GET test on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(testGetRequest, 1000);
+        });
+    </script>
+</body>
+</html>

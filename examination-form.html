@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karnataka Sangita Samvardhana Examination - Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366F1',
+                        secondary: '#10B981',
+                        accent: '#F59E0B',
+                        dark: '#1F2937',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                        'elegant': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .input-field {
+            width: 100%;
+            padding: 1rem 1rem;
+            border: none;
+            border-bottom: 2px solid #e5e7eb;
+            background: transparent;
+            transition: all 0.3s ease;
+            color: #374151;
+            font-size: 16px;
+            border-radius: 0;
+        }
+        .input-field:focus {
+            outline: none;
+            border-bottom-color: #6366f1;
+            background: rgba(239, 246, 255, 0.3);
+        }
+        .input-field::placeholder {
+            color: #9ca3af;
+        }
+        .input-group {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        .input-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .card-elegant {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        .btn-primary {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            font-weight: 500;
+            border-radius: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform: translateY(0);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .btn-secondary {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            font-weight: 500;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-1px);
+        }
+        .section-header {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .section-number {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        .radio-elegant {
+            position: relative;
+        }
+        .radio-elegant input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+        .radio-elegant label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        .radio-elegant label:hover {
+            border-color: #6366f1;
+            background: rgba(239, 246, 255, 0.5);
+        }
+        .radio-elegant input[type="radio"]:checked + label {
+            border-color: #6366f1;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            color: #6366f1;
+            font-weight: 500;
+        }
+        .checkbox-elegant {
+            margin: 1.5rem 0;
+        }
+        .checkbox-elegant input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+        }
+        .checkbox-elegant label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+        .checkbox-custom {
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid #d1d5db;
+            border-radius: 0.25rem;
+            margin-right: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        .checkbox-elegant input[type="checkbox"]:checked + label .checkbox-custom {
+            background: #6366f1;
+            border-color: #6366f1;
+        }
+        .checkbox-elegant input[type="checkbox"]:checked + label .checkbox-custom::after {
+            content: '✓';
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .select-field {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-bottom: 2px solid #e5e7eb;
+            background: transparent;
+            transition: all 0.3s ease;
+            color: #374151;
+            font-size: 16px;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+        }
+        .select-field:focus {
+            outline: none;
+            border-bottom-color: #6366f1;
+            background: rgba(239, 246, 255, 0.3);
+        }
+        .textarea-field {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            background: white;
+            transition: all 0.3s ease;
+            color: #374151;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 100px;
+        }
+        .textarea-field:focus {
+            outline: none;
+            border-color: #6366f1;
+            background: rgba(239, 246, 255, 0.1);
+        }
+        .upload-area {
+            border: 2px dashed #d1d5db;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            background: rgba(249, 250, 251, 0.5);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .upload-area:hover {
+            border-color: #6366f1;
+            background: rgba(239, 246, 255, 0.3);
+        }
+        .fee-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 1rem;
+            padding: 1.5rem;
+        }
+        .guideline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        .guideline-number {
+            width: 1.5rem;
+            height: 1.5rem;
+            background: #6366f1;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-12">
+    <div class="max-w-5xl mx-auto px-4">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="inline-block p-6 bg-white/90 backdrop-blur-sm rounded-2xl shadow-2xl mb-6">
+                <h1 class="text-4xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-2">Karnataka Sangita Samvardhana</h1>
+                <h2 class="text-2xl font-semibold text-gray-700 mb-2">Examination Registration</h2>
+                <p class="text-gray-600 text-lg">Complete your application for the music examination</p>
+                <div class="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full mx-auto mt-4"></div>
+            </div>
+        </div>
+
+        <!-- Main Form -->
+        <form id="examinationForm" class="space-y-8">
+            <!-- 1. Personal Details Section -->
+            <div class="card-elegant">
+                <div class="section-header">
+                    <div class="section-number">1</div>
+                    Personal Details
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="md:col-span-2">
+                        <div class="input-group">
+                            <label class="input-label">Candidate Name *</label>
+                            <input type="text" id="candidateName" name="candidateName" required
+                                   class="input-field" placeholder="Enter your full name">
+                        </div>
+                    </div>
+                    <div>
+                        <div class="input-group">
+                            <label class="input-label">Date of Birth *</label>
+                            <input type="date" id="dateOfBirth" name="dateOfBirth" required
+                                   class="input-field">
+                        </div>
+                    </div>
+                    <div>
+                        <div class="input-group">
+                            <label class="input-label">Age</label>
+                            <input type="number" id="age" name="age" readonly
+                                   class="input-field bg-gray-50" placeholder="Auto-calculated">
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <div class="input-group">
+                            <label class="input-label">Candidate Photo (Optional)</label>
+                            <div class="upload-area" onclick="openPhotoModal()">
+                                <div id="photoPreview" class="hidden mb-4">
+                                    <img id="photoImage" class="w-24 h-24 object-cover rounded-xl mx-auto border-2 border-white shadow-lg" alt="Candidate Photo">
+                                </div>
+                                <div id="photoUploadPrompt">
+                                    <div class="text-4xl mb-2">📸</div>
+                                    <p class="text-gray-600 font-medium">Click to upload your photo</p>
+                                    <p class="text-sm text-gray-500 mt-1">JPG, PNG (Max 5MB) - Optional</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Contact Information Section -->
+            <div class="card-elegant">
+                <div class="section-header">
+                    <div class="section-number">2</div>
+                    Contact Information
+                </div>
+                <div class="grid grid-cols-1 gap-6">
+                    <div>
+                        <div class="input-group">
+                            <label class="input-label">Address *</label>
+                            <textarea id="address" name="address" rows="4" required
+                                      class="textarea-field" placeholder="Enter your complete address"></textarea>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <div class="input-group">
+                                <label class="input-label">Phone Number *</label>
+                                <input type="tel" id="phoneNumber" name="phoneNumber" required pattern="[0-9]{10}"
+                                       class="input-field" placeholder="Enter 10-digit mobile number">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="input-group">
+                                <label class="input-label">Email Address *</label>
+                                <input type="email" id="emailId" name="emailId" required
+                                       class="input-field" placeholder="Enter your email address">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Examination Details Section -->
+            <div class="card-elegant">
+                <div class="section-header">
+                    <div class="section-number">3</div>
+                    Examination Details
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <div class="input-group">
+                            <label class="input-label">Examination Level *</label>
+                            <select id="examLevel" name="examLevel" required onchange="updateFeeStructure()"
+                                    class="select-field">
+                                <option value="">Select Level</option>
+                                <option value="Prathama">Prathama</option>
+                                <option value="Dwithiya">Dwithiya</option>
+                                <option value="Thrithiya">Thrithiya</option>
+                                <option value="Unnatha">Unnatha</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="input-group">
+                            <label class="input-label">Performance Category *</label>
+                            <div class="radio-group mt-3">
+                                <div class="radio-elegant">
+                                    <input type="radio" name="examType" value="Vocal" id="vocalType" onchange="toggleInstrumentType()">
+                                    <label for="vocalType">
+                                        🎤 Vocal Music
+                                    </label>
+                                </div>
+                                <div class="radio-elegant">
+                                    <input type="radio" name="examType" value="Instrumental" id="instrumentalType" onchange="toggleInstrumentType()">
+                                    <label for="instrumentalType">
+                                        🎹 Instrumental Music
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="instrumentTypeDiv" class="hidden md:col-span-2">
+                        <div class="input-group">
+                            <label class="input-label">Instrument Type</label>
+                            <input type="text" id="instrumentType" name="instrumentType"
+                                   class="input-field" placeholder="e.g., Violin, Tabla, Flute">
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <div class="input-group">
+                            <label class="input-label">Guru/Institution *</label>
+                            <input type="text" id="guruInstitution" name="guruInstitution" required
+                                   class="input-field" placeholder="Enter your guru or institution name">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Documents Upload Section -->
+            <div class="card-elegant">
+                <div class="section-header">
+                    <div class="section-number">4</div>
+                    Documents Upload
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <div class="input-group">
+                            <label class="input-label">Address Proof (Optional)</label>
+                            <div class="upload-area" onclick="openDocumentModal('addressProof')">
+                                <div class="text-3xl mb-2">📄</div>
+                                <p class="text-gray-600 font-medium">Upload Address Proof</p>
+                                <p class="text-sm text-gray-500 mt-1">PDF, JPG, PNG (Max 5MB) - Optional</p>
+                            </div>
+                            <p id="addressProofStatus" class="text-sm text-gray-500 mt-2 text-center">No file selected</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="input-group">
+                            <label class="input-label">Candidate Signature (Optional)</label>
+                            <div class="upload-area" onclick="openDocumentModal('candidateSignature')">
+                                <div class="text-3xl mb-2">✍️</div>
+                                <p class="text-gray-600 font-medium">Upload Signature</p>
+                                <p class="text-sm text-gray-500 mt-1">PDF, JPG, PNG (Max 5MB) - Optional</p>
+                            </div>
+                            <p id="candidateSignatureStatus" class="text-sm text-gray-500 mt-2 text-center">No file selected</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 p-4 bg-gradient-to-r from-amber-50 to-yellow-50 border border-amber-200 rounded-xl">
+                    <div class="flex items-center">
+                        <div class="text-2xl mr-3">💡</div>
+                        <div>
+                            <p class="text-amber-800 font-medium">Document Upload Information</p>
+                            <p class="text-sm text-amber-700 mt-1">
+                                All document uploads are optional. If uploaded, document size should not exceed 5MB. Allowed formats: PDF, JPG, PNG
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Fee Structure Section -->
+            <div class="card-elegant">
+                <div class="section-header">
+                    <div class="section-number">5</div>
+                    Examination Fee Structure
+                </div>
+                <div class="mb-6">
+                    <label class="input-label">Candidate Type *</label>
+                    <div class="radio-group mt-3">
+                        <div class="radio-elegant">
+                            <input type="radio" name="candidateType" value="Indian" id="indianCandidate" onchange="updateFeeStructure()">
+                            <label for="indianCandidate">
+                                🇮🇳 Indian Candidate
+                            </label>
+                        </div>
+                        <div class="radio-elegant">
+                            <input type="radio" name="candidateType" value="International" id="internationalCandidate" onchange="updateFeeStructure()">
+                            <label for="internationalCandidate">
+                                🌍 International Candidate
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-xl border border-blue-200">
+                        <h4 class="font-semibold text-blue-800 mb-4 flex items-center">
+                            <span class="text-2xl mr-2">🇮🇳</span>
+                            For Indian Candidates
+                        </h4>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex justify-between items-center p-2 bg-white rounded-lg">
+                                <span>Prathama:</span> <span class="font-semibold">₹2,360/-</span>
+                            </li>
+                            <li class="flex justify-between items-center p-2 bg-white rounded-lg">
+                                <span>Dwithiya:</span> <span class="font-semibold">₹3,540/-</span>
+                            </li>
+                            <li class="flex justify-between items-center p-2 bg-white rounded-lg">
+                                <span>Thrithiya:</span> <span class="font-semibold">₹5,900/-</span>
+                            </li>
+                            <li class="flex justify-between items-center p-2 bg-white rounded-lg">
+                                <span>Unnatha:</span> <span class="font-semibold">₹7,080/-</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl border border-green-200">
+                        <h4 class="font-semibold text-green-800 mb-4 flex items-center">
+                            <span class="text-2xl mr-2">🌍</span>
+                            For International Candidates
+                        </h4>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex justify-between items-center p-2 bg-white rounded-lg">
+                                <span>Prathama:</span> <span class="font-semibold">$85</span>
+                            </li>
+                            <li class="flex justify-between items-center p-2 bg-white rounded-lg">
+                                <span>Dwithiya:</span> <span class="font-semibold">$125</span>
+                            </li>
+                            <li class="flex justify-between items-center p-2 bg-white rounded-lg">
+                                <span>Thrithiya:</span> <span class="font-semibold">$200</span>
+                            </li>
+                            <li class="flex justify-between items-center p-2 bg-white rounded-lg">
+                                <span>Unnatha:</span> <span class="font-semibold">$250</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="selectedFee" class="fee-card mt-6 hidden">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="text-3xl mr-3">💰</div>
+                            <div>
+                                <p class="text-sm text-gray-600">Your Examination Fee</p>
+                                <p class="text-2xl font-bold text-indigo-600">
+                                    <span id="feeAmount"></span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-4xl">✨</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Important Guidelines Section -->
+            <div class="card-elegant">
+                <div class="section-header">
+                    <div class="section-number">6</div>
+                    Important Guidelines
+                </div>
+                <div class="space-y-4">
+                    <div class="guideline-item">
+                        <div class="guideline-number">1</div>
+                        <p class="text-gray-700">Must have completed the required syllabus</p>
+                    </div>
+                    <div class="guideline-item">
+                        <div class="guideline-number">2</div>
+                        <p class="text-gray-700">Adhere to Indian dress code and syllabus guidelines</p>
+                    </div>
+                    <div class="guideline-item">
+                        <div class="guideline-number">3</div>
+                        <p class="text-gray-700">Examiner's decision is final and binding</p>
+                    </div>
+                    <div class="guideline-item">
+                        <div class="guideline-number">4</div>
+                        <p class="text-gray-700">Submit complete application before deadline</p>
+                    </div>
+                    <div class="guideline-item">
+                        <div class="guideline-number">5</div>
+                        <p class="text-gray-700">No smart devices or written material allowed</p>
+                    </div>
+                    <div class="guideline-item">
+                        <div class="guideline-number">6</div>
+                        <p class="text-gray-700">Reach exam center 30 minutes early</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Declaration Section -->
+            <div class="card-elegant">
+                <div class="section-header">
+                    <div class="section-number">7</div>
+                    Declaration
+                </div>
+                <div class="bg-gradient-to-r from-gray-50 to-blue-50 p-6 rounded-xl border border-gray-200 mb-6">
+                    <div class="flex items-start">
+                        <div class="text-3xl mr-4">📝</div>
+                        <p class="text-gray-700 leading-relaxed">
+                            I hereby declare that the information provided is true and accurate. I understand and agree to abide by the rules and guidelines of the Karnataka Sangita Samvardhana Examination.
+                        </p>
+                    </div>
+                </div>
+                <div class="checkbox-elegant">
+                    <input type="checkbox" id="declaration" name="declaration" required>
+                    <label for="declaration">
+                        <div class="checkbox-custom"></div>
+                        <span class="text-gray-700">I accept the above declaration *</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center mt-12">
+                <button type="submit" class="btn-primary text-lg px-12 py-4">
+                    <span class="mr-2">💳</span>
+                    Proceed to Payment
+                </button>
+                <p class="text-gray-500 text-sm mt-4">
+                    Secure payment processing with Razorpay
+                </p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Photo Upload Modal -->
+    <div id="photoModal" class="fixed inset-0 bg-black bg-opacity-60 hidden z-50 backdrop-blur-sm">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-8 w-full max-w-md shadow-2xl border border-white/20">
+                <div class="text-center mb-6">
+                    <div class="text-4xl mb-2">📸</div>
+                    <h3 class="text-xl font-semibold text-gray-800">Upload Candidate Photo</h3>
+                    <p class="text-sm text-gray-600 mt-2">Choose a clear, recent photograph</p>
+                </div>
+                <div class="mb-6">
+                    <input type="file" id="photoFile" accept="image/*" 
+                           class="w-full p-3 border-2 border-dashed border-gray-300 rounded-xl hover:border-indigo-400 transition-colors cursor-pointer">
+                </div>
+                <div class="flex justify-end space-x-3">
+                    <button type="button" onclick="closePhotoModal()" 
+                            class="px-6 py-2 bg-gray-200 text-gray-700 rounded-xl hover:bg-gray-300 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="button" onclick="uploadPhoto()" 
+                            class="btn-primary">
+                        Upload Photo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Document Upload Modal -->
+    <div id="documentModal" class="fixed inset-0 bg-black bg-opacity-60 hidden z-50 backdrop-blur-sm">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-8 w-full max-w-md shadow-2xl border border-white/20">
+                <div class="text-center mb-6">
+                    <div class="text-4xl mb-2">📄</div>
+                    <h3 class="text-xl font-semibold text-gray-800" id="documentModalTitle">Upload Document</h3>
+                    <p class="text-sm text-gray-600 mt-2">Select your document file</p>
+                </div>
+                <div class="mb-4">
+                    <input type="file" id="documentFile" accept=".pdf,.jpg,.jpeg,.png" 
+                           class="w-full p-3 border-2 border-dashed border-gray-300 rounded-xl hover:border-indigo-400 transition-colors cursor-pointer">
+                </div>
+                <div class="bg-blue-50 p-3 rounded-xl mb-6">
+                    <p class="text-sm text-blue-700 text-center">
+                        📏 Max size: 5MB<br>
+                        📋 Formats: PDF, JPG, PNG
+                    </p>
+                </div>
+                <div class="flex justify-end space-x-3">
+                    <button type="button" onclick="closeDocumentModal()" 
+                            class="px-6 py-2 bg-gray-200 text-gray-700 rounded-xl hover:bg-gray-300 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="button" onclick="uploadDocument()" 
+                            class="btn-secondary">
+                        Upload Document
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="fixed inset-0 bg-black bg-opacity-70 hidden z-50 backdrop-blur-sm">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-8 w-full max-w-lg shadow-2xl border border-white/20">
+                <div class="text-center mb-6">
+                    <div class="text-4xl mb-2">💳</div>
+                    <h3 class="text-2xl font-semibold text-gray-800">Complete Payment</h3>
+                    <p class="text-lg text-indigo-600 font-medium mt-2" id="paymentAmount"></p>
+                </div>
+                
+                <!-- QR Code Section -->
+                <div class="text-center mb-6">
+                    <div class="bg-white p-4 rounded-xl shadow-lg inline-block mb-4">
+                        <img src="payment.jpeg" alt="Payment QR Code" class="w-64 h-64 object-contain mx-auto">
+                    </div>
+                    <p class="text-sm text-gray-600 mb-2">Scan the QR code above to make payment</p>
+                    <p class="text-xs text-gray-500">Or use UPI ID: <span class="font-mono bg-gray-100 px-2 py-1 rounded">kssinfo.wmc@paytm</span></p>
+                </div>
+
+                <!-- Transaction ID Input -->
+                <div class="mb-6">
+                    <label class="input-label">Transaction ID / Reference Number *</label>
+                    <input type="text" id="transactionId" name="transactionId" required
+                           class="input-field" placeholder="Enter transaction ID from your payment app">
+                    <p class="text-xs text-gray-500 mt-1">Enter the transaction ID shown in your payment app after successful payment</p>
+                </div>
+
+                <div class="flex justify-end space-x-3">
+                    <button type="button" onclick="closePaymentModal()" 
+                            class="px-6 py-2 bg-gray-200 text-gray-700 rounded-xl hover:bg-gray-300 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="button" onclick="confirmPayment()" 
+                            class="btn-primary">
+                        Confirm Payment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="backend-integration.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
